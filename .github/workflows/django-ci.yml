@@ -26,7 +26,8 @@ jobs:
 
     env:
       SECRET_KEY: ci-test-secret-key-not-for-production
-      DEBUG: "False"
+      # Keep Django's HTTPS redirect disabled for the HTTP-based test client.
+      DEBUG: "True"
       ALLOWED_HOSTS: localhost,127.0.0.1
       DB_NAME: banking_management
       DB_USER: root
