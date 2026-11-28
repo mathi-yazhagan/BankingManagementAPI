@@ -35,7 +35,7 @@ class BankAccountDetailView(generics.RetrieveAPIView):
     permission_classes = [IsAuthenticated,IsAccountOwner]
 
     def get_queryset(self):
-        return BankAccount.objects.all()
+        return BankAccount.objects.filter(owner=self.request.user)
 
 def get_statement_dates(request):
 

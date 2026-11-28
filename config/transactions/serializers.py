@@ -35,10 +35,11 @@ class TransferSerializer(serializers.Serializer):
         return attrs
 
 class TransactionHistorySerializer(serializers.ModelSerializer):
+    account_number = serializers.CharField(source='account.account_number', read_only=True)
+
     class Meta:
         model = Transaction
         fields = '__all__'
-        account_number = serializers.CharField(source='account.account_number',read_only=True)
 
 class TransactionSerializer(serializers.ModelSerializer):
     class Meta:
