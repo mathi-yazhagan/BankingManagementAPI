@@ -48,6 +48,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r config/requirements.txt
+          pip install pytest pytest-django
 
       - name: Django system check
         run: python manage.py check
@@ -58,4 +59,4 @@ jobs:
         working-directory: config
 
       - name: Run automated tests
-        run: pytest
+        run: python -m pytest
